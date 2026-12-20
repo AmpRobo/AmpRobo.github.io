@@ -1,4 +1,8 @@
-_site
+# Node / VitePress
+node_modules
+.vitepress/cache
+.vitepress/dist
+*.log
 
 # Windows image file caches
 Thumbs.db
