@@ -241,23 +241,11 @@ const lines = computed(() =>
 )
 
 // ---------------------------------------------------------------- products
-const PRODUCTS: { id: ProductId; name: string; images: string[] }[] = [
-  { id: 'cloud', name: 'Cloud.Robo', images: ['products/cloud-robo-1.png', 'products/cloud-robo-2.png'] },
-  { id: 'amp', name: 'Amp.Robo', images: ['products/amp-robo.png'] },
-  {
-    id: 'edge',
-    name: 'Edge.Robo',
-    images: [
-      'products/edge-robo.png',
-      'products/edge-robo-1.png',
-      'products/edge-robo-2.png',
-      'products/edge-robo-3.png',
-      'products/edge-robo-4.png',
-      'products/edge-robo-5.png',
-    ],
-  },
+const PRODUCTS = [
+  { id: 'cloud', name: 'Cloud.Robo' },
+  { id: 'amp', name: 'Amp.Robo' },
+  { id: 'edge', name: 'Edge.Robo' },
 ]
-const shown = ref<Record<ProductId, number>>({ cloud: 0, amp: 0, edge: 0 })
 
 // ---------------------------------------------------------------- services
 const SERVICE_ORDER: ServiceId[] = ['product', 'development', 'solution']
@@ -435,44 +423,16 @@ const year = new Date().getFullYear()
     </section>
 
     <!-- 02 PRODUCTS -->
-    <section id="products" class="arb-band">
-      <div class="arb-wrap arb-stack">
-        <header class="arb-head arb-head-wide">
-          <div class="arb-kicker arb-mono">{{ t.products.kicker }}</div>
-          <h2 class="arb-disp arb-h2">{{ t.products.title }}</h2>
-          <p class="arb-lead">{{ t.products.lead }}</p>
-        </header>
-        <div class="arb-products">
-          <article v-for="p in PRODUCTS" :id="p.id" :key="p.id" :class="['arb-card', `c-${p.id}`]">
-            <button
-              type="button"
-              class="arb-photo"
-              :aria-label="`${t.products.view}: ${p.name}`"
-              @click="openLightbox(img(p.images[shown[p.id]]), p.name, t.products.items[p.id].desc)"
-            >
-              <img :src="img(p.images[shown[p.id]])" :alt="p.name" loading="lazy" />
-            </button>
-            <div v-if="p.images.length > 1" class="arb-thumbs">
-              <button
-                v-for="(src, i) in p.images"
-                :key="src"
-                type="button"
-                :class="['arb-thumb', { active: shown[p.id] === i }]"
-                :aria-label="`${p.name} ${i + 1} / ${p.images.length}`"
-                :aria-pressed="shown[p.id] === i"
-                @click="shown[p.id] = i"
-              >
-                <img :src="img(src)" alt="" loading="lazy" />
-              </button>
-            </div>
-            <div>
-              <div class="arb-card-role arb-mono">{{ t.products.items[p.id].role }}</div>
-              <h3 class="arb-disp arb-card-name">{{ p.name }}</h3>
-            </div>
-            <p class="arb-card-desc">{{ t.products.items[p.id].desc }}</p>
-          </article>
-        </div>
-      </div>
+    <section id="products" class="showcase">
+      <div id="cloud" class="chapter"></div>
+      <div id="amp" class="chapter" style="top:21%"></div>
+      <div id="edge" class="chapter" style="top:36.5%"></div>
+      <iframe
+        :key="lang"
+        :src="withBase('/showcase/products.html?lang=' + lang)"
+        :data-copy="JSON.stringify(t.products)"
+        :title="t.products.title"
+      />
     </section>
 
     <!-- 03 SERVICES -->
@@ -635,6 +595,9 @@ const year = new Date().getFullYear()
 </template>
 
 <style scoped>
+.showcase { position: relative; height: 450svh; }
+.chapter { position: absolute; width: 1px; height: 1px; }
+.showcase iframe { display:block; position:sticky; top:var(--vp-nav-height,64px); height:calc(100svh - var(--vp-nav-height,64px)); width:100%; border:0; }
 /* ---------------------------------------------------------------------------
    Tokens. Surfaces follow VitePress's light / dark palette; the accent and the
    three product colors come from the AmpRobo logo, with a light and a dark shade
