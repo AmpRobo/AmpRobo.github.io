@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AmpRobo — Three platforms</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #202930;
+      background: #f9fafb;
+      font:
+        16px Arial,
+        sans-serif;
+    }
+    main {
+      height: 930vh;
+    }
+    section {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse at 73% 48%,
+        var(--wash),
+        transparent 54%
+      );
+      transition: background 0.5s;
+    }
+    header,
+    footer {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 4;
+    }
+    header {
+      height: 9%;
+      border-bottom: 1px solid #23394a20;
+    }
+    strong {
+      font-size: 21px;
+      letter-spacing: -1px;
+    }
+    strong:before {
+      content: '▲';
+      color: #efa013;
+      margin-right: 7px;
+    }
+    nav {
+      display: flex;
+      gap: 2vw;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font: bold 14px Arial;
+      padding: 12px 0;
+      color: #657380;
+    }
+    button[aria-current='true'] {
+      color: #152538;
+      border-bottom: 2px solid #ed9900;
+    }
+    small,
+    footer,
+    label {
+      font: 12px monospace;
+      letter-spacing: 1px;
+      color: #526273;
+    }
+    article {
+      position: absolute;
+      top: 46%;
+      left: 6%;
+      width: 35%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+    label {
+      color: var(--ink);
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 6vw;
+      letter-spacing: -0.065em;
+      margin: 18px 0;
+    }
+    p {
+      line-height: 1.7;
+      color: #515e6a;
+      font-size: clamp(16px, 1.3vw, 24px);
+      max-width: 25em;
+    }
+    aside {
+      position: absolute;
+      right: 1%;
+      top: 10%;
+      height: 76%;
+      width: 58%;
+      background-image: radial-gradient(#49627829 0.8px, transparent 1px);
+      background-size: 21px 21px;
+      isolation: isolate;
+    }
+    canvas,
+    .effects,
+    .fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    canvas {
+      touch-action: pan-y;
+      cursor: grab;
+      filter: drop-shadow(0 18px 12px #192e4536);
+    }
+    .effects {
+      pointer-events: none;
+      overflow: visible;
+    }
+    .media {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .media button {
+      padding: 0;
+      position: absolute;
+      pointer-events: auto;
+      transition: transform 0.4s;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      margin: auto;
+    }
+    .cloud button {
+      width: 47%;
+      left: 4%;
+      top: 8%;
+      transform: perspective(900px) rotateY(17deg) rotateZ(-3deg);
+      box-shadow: 0 12px 30px #19324e36;
+    }
+    .cloud button + button {
+      left: 51%;
+      top: 2%;
+      transform: perspective(900px) rotateY(-18deg) rotateZ(3deg);
+    }
+    .cloud img {
+      border-radius: 5px;
+    }
+    .amp button {
+      width: 14%;
+      left: 6%;
+      top: 6%;
+    }
+    .edge button {
+      background: #ffffffcf;
+      border-radius: 14px;
+      border: 1px solid #d5dce0;
+      width: 18%;
+      height: 18%;
+      padding: 6px;
+      box-shadow: 0 5px 16px #1426380a;
+    }
+    .media button:hover {
+      transform: scale(1.09);
+      z-index: 3;
+    }
+    footer {
+      bottom: 4%;
+      gap: 3%;
+      font-size: 11px;
+    }
+    .track {
+      height: 2px;
+      flex: 1;
+      background: #d8dfe5;
+    }
+    i {
+      display: block;
+      height: 100%;
+      background: #f4a011;
+    }
+    dialog {
+      border: 0;
+      border-radius: 16px;
+      width: min(90vw, 950px);
+      padding: 32px;
+      background: #f5f8fa;
+    }
+    dialog img {
+      max-height: 72vh;
+    }
+    dialog::backdrop {
+      background: #0e1a29bb;
+    }
+    dialog button {
+      float: right;
+      padding: 8px;
+    }
+    #guide {
+      position: absolute;
+      bottom: 9%;
+      width: 58%;
+      right: 1%;
+      text-align: center;
+      font: 12px monospace;
+      color: #566879;
+    }
+    @media (max-width: 760px) {
+      header small,
+      footer small {
+        display: none;
+      }
+      strong {
+        font-size: 16px;
+      }
+      nav button {
+        font-size: 11px;
+      }
+      article {
+        top: 11%;
+        width: 89%;
+        transform: none;
+      }
+      h1 {
+        font-size: clamp(30px, 5.3svh, 50px);
+        margin: 6px 0;
+      }
+      p {
+        font-size: clamp(13px, 1.85svh, 16px);
+        margin: 4px 0;
+        line-height: 1.42;
+        max-width: none;
+      }
+      aside {
+        top: 37%;
+        height: 50%;
+        width: 98%;
+      }
+      #guide {
+        width: 98%;
+        bottom: 8%;
+        font-size: 10px;
+      }
+      footer {
+        font-size: 9px;
+        bottom: 3%;
+      }
+    }
+    @media (max-height: 690px) and (orientation: portrait) {
+      aside {
+        top: 42%;
+        height: 45%;
+      }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      header {
+        height: 12%;
+      }
+      article {
+        top: 20%;
+        width: 37%;
+        transform: none;
+      }
+      h1 {
+        font-size: 4.7vw;
+        margin: 5px 0;
+      }
+      p {
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      aside {
+        width: 55%;
+        top: 13%;
+        height: 70%;
+      }
+      #guide {
+        bottom: 8%;
+        width: 55%;
+      }
+    }
+    section {
+      background: radial-gradient(
+        ellipse at 73% 48%,
+        var(--wash),
+        transparent 58%
+      );
+    }
+    section.detail aside {
+      background-image: none;
+    }
+    .detail h1 {
+      font-size: clamp(30px, 4.6vw, 82px);
+      line-height: 1.02;
+    }
+    #guide {
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 760px) {
+      #overview {
+        padding: 5px 0;
+      }
+      aside {
+        top: 40%;
+        height: 47%;
+      }
+      .detail h1 {
+        font-size: 34px;
+      }
+    }
+    @media (max-height: 690px) and (orientation: portrait) {
+      aside {
+        top: 46%;
+        height: 41%;
+      }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      aside {
+        top: 13%;
+        height: 70%;
+      }
+    }
+    html,
+    body,
+    main {
+      height: 100%;
+      overflow: hidden;
+    }
+    body {
+      font-family: Inter, Arial, sans-serif;
+    }
+    h1,
+    strong {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+    }
+    strong {
+      font: 600 12px monospace;
+      letter-spacing: 1px;
+      color: var(--ink);
+    }
+    strong:before {
+      display: none;
+    }
+    header {
+      border: 0;
+    }
+    footer span:first-child {
+      display: none;
+    }
+    .dark body {
+      background: #0b1016;
+      color: #e7edf3;
+    }
+    .dark p,
+    .dark small,
+    .dark footer,
+    .dark #guide,
+    .dark button {
+      color: #acbecf;
+    }
+    .dark button[aria-current='true'],
+    .dark label,
+    .dark strong {
+      color: #ffbd51;
+    }
+    .dark dialog {
+      background: #17202a;
+      color: #edf4ff;
+    }
+    .dark .effects text {
+      fill: #b1ebdf;
+    }
+    @media (max-width: 760px) {
+      strong {
+        font-size: 10px;
+        letter-spacing: 0;
+      }
+      header {
+        height: 8%;
+      }
+      article {
+        top: 9%;
+      }
+      #overview {
+        padding: 3px 0;
+      }
+    }
+    html:lang(zh) .detail h1 {
+      letter-spacing: 0;
+    }
+    html:lang(zh) p {
+      line-height: 1.7;
+    }
+    @media (max-width: 760px) {
+      html:lang(zh) p {
+        line-height: 1.45;
+      }
+    }
+  </style>
+  <main>
+    <section>
+      <header>
+        <strong>02 / PRODUCTS</strong>
+        <nav>
+          <button>Cloud.Robo</button><button>Amp.Robo</button
+          ><button>Edge.Robo</button>
+        </nav>
+        <small>ASR-SDM</small>
+      </header>
+      <article>
+        <label></label>
+        <h1></h1>
+        <p></p>
+        <button id="overview">Platform overview ↗</button>
+      </article>
+      <aside>
+        <svg
+          class="effects"
+          viewBox="0 0 600 500"
+          preserveAspectRatio="none"
+        ></svg>
+        <div class="media"></div>
+      </aside>
+      <div id="guide">Drag to rotate · Select an image to enlarge</div>
+      <footer>
+        <span>02 / PRODUCTS</span
+        ><small>Three platforms, from the cloud to the edge</small>
+        <div class="track"><i></i></div>
+        <span id="hint"></span>
+      </footer>
+    </section>
+  </main>
+  <dialog>
+    <button>Close ×</button>
+    <div id="intro">
+      <h2>Three platforms, from the cloud to the edge</h2>
+      <p>
+        Built on open-source technologies, we offer three core platforms that
+        form a complete autonomous driving ecosystem, from cloud-based
+        development to edge deployment.
+      </p>
+    </div>
+    <img alt="Product detail" />
+  </dialog>
+  <script src="three.min.js"></script>
+  <script src="models.js"></script>
+  <script src="products.js"></script>
+</html>

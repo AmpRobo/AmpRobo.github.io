@@ -1,0 +1,10 @@
+ASR-SDM model data (models.js)
+Source: https://github.com/AmpRobo/amphix_sim/tree/main/amphix_scenarios/data/asr_sdm/cad
+License: Apache License 2.0 (LICENSE-model.txt)
+Changes: Seven STEP components were tessellated with OCCT, transformed to
+their link frames using frames.txt, and encoded as vertex and index arrays.
+The website animates these meshes for illustration.
+
+Three.js r160 (three.min.js)
+Source: https://github.com/mrdoob/three.js/tree/r160
+License: MIT (LICENSE-three.txt)
